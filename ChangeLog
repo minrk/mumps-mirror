@@ -2,6 +2,18 @@
 = ChangeLog =
 -------------
 
+Changes from 5.9.1 to 5.9.2
+* Use sequential scaling code when omp_get_max_thread()=1
+* Fixed segfault in case a call to PTSCOTCH ordering returns an error
+* Fixed error RINFOG(14) (flops with BLR) always 0 even if printed value is correct
+* Fixed MPI_IN_PLACE usage when -DAVOID_MPI_IN_PLACE is set
+* Fixed erroneous pointer size during parallel analysis
+* Fixed error during mixed precision deallocation of internal data
+* Fixed uninitialised value during solution phase
+* Limit use of OpenMP ATOMIC with multithreaded scaling (critical with ifx)
+* Adjust memory estimations when taking into account early allocation of id%S array
+* Fixed unsafe pointer manipulation in C inplace conversion/copy
+
 Changes from 5.9.0 to 5.9.1
 * GPU: fixed error introduced in 5.9.0 leading to less work exposed on GPU
 * MPI_to_k_OMP: empty module added for Cmake build
@@ -882,6 +894,7 @@ Changes from 4.0.4 to 4.1.4
 = Release history =
 -------------------
 
+Release 5.9.2            : November 2026
 Release 5.9.1            : July 2026
 Release 5.9.0            : April 2026
 Release 5.8.2            : January 2026
